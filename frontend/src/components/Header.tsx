@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { PROFESSIONAL_NAV, YOUNG_LEARNERS_NAV } from '../routes';
 import type { ExperienceMode, ProfessionalPage, YoungLearnersPage } from '../types';
+import { BrandLogo } from './BrandLogo';
 
 interface HeaderProps {
   mode: ExperienceMode;
@@ -61,7 +62,7 @@ export function Header({
   }
 
   return (
-    <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <header className="sticky top-0 z-30 bg-[#111827] text-white border-b border-white/10 shadow-sm">
       <div className="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
         {/* Brand */}
         <a
@@ -69,20 +70,12 @@ export function Header({
           onClick={(e) => handleNavClick(e, 'home')}
           className="flex items-center gap-gutter-sm shrink-0"
         >
-          <span className="w-10 h-10 rounded-DEFAULT bg-gradient-to-br from-light-primary to-light-secondary flex items-center justify-center text-light-on-primary shadow-sm">
-            <span
-              className="material-symbols-outlined text-title-lg"
-              style={{ fontVariationSettings: "'FILL' 1" }}
-              aria-hidden="true"
-            >
-              auto_awesome
-            </span>
-          </span>
-          <span className="font-title text-title-lg text-light-on-surface tracking-tight">
+          <BrandLogo />
+          <span className="font-title text-title-lg text-white tracking-tight">
             AInstructor
           </span>
           {isKids && (
-            <span className="px-2.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#7C3AED] text-white font-label text-label-sm">
               Kids
             </span>
           )}
@@ -100,12 +93,15 @@ export function Header({
                   onClick={(e) => handleNavClick(e, item.page)}
                   className={
                     isActive
-                      ? 'inline-flex items-center gap-gutter-xs px-3 py-2 rounded-full bg-soft-lavender text-light-secondary font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap'
-                      : 'inline-flex items-center gap-gutter-xs px-3 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap'
+                      ? 'inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full bg-[#7C3AED] text-white font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap'
+                      : 'inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded-full text-slate-300 hover:bg-white/10 hover:text-white font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap'
                   }
                 >
                   {item.icon && (
-                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                    <span
+                      className={`material-symbols-outlined text-title-md ${isActive ? 'text-[#06B6D4]' : ''}`}
+                      aria-hidden="true"
+                    >
                       {item.icon}
                     </span>
                   )}
@@ -125,8 +121,8 @@ export function Header({
                   onClick={(e) => handleNavClick(e, item.page)}
                   className={
                     isActive
-                      ? 'px-3.5 py-2 rounded-full bg-soft-lavender text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap'
-                      : 'px-3.5 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap'
+                      ? 'px-4 py-2 rounded-full bg-[#4338CA] text-white font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap'
+                      : 'px-4 py-2 rounded-full text-slate-300 hover:bg-white/10 hover:text-white font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap'
                   }
                 >
                   {item.label}
@@ -144,13 +140,9 @@ export function Header({
               aria-expanded={menuOpen}
               aria-controls="experience-menu"
               onClick={() => setMenuOpen((prev) => !prev)}
-              className={
-                isKids
-                  ? 'inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-soft-lavender border border-light-outline-variant text-light-secondary hover:bg-periwinkle-tint font-label text-label-md transition-colors duration-state-change ease-state-change'
-                  : 'inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary hover:bg-soft-lavender font-label text-label-md transition-colors duration-state-change ease-state-change'
-              }
+              className="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-white/10 border border-white/15 text-white hover:bg-white/15 font-label text-label-md transition-colors duration-state-change ease-state-change"
             >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              <span className="material-symbols-outlined text-title-md text-[#06B6D4]" aria-hidden="true">
                 {isKids ? 'group' : 'school'}
               </span>
               <span className="hidden sm:inline">{isKids ? 'Young Learner' : 'Professional'}</span>
@@ -162,9 +154,9 @@ export function Header({
             {menuOpen && (
               <div
                 id="experience-menu"
-                className="absolute right-0 mt-gutter-sm w-72 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-gutter-sm z-40"
+                className="animate-fade-in absolute right-0 mt-gutter-sm w-72 rounded-md bg-white border border-[#E2E8F0] shadow-xl p-gutter-sm z-40"
               >
-                <p className="font-label text-label-sm text-light-on-surface-variant px-gutter-sm py-gutter-xs">
+                <p className="font-label text-label-sm text-[#475569] px-gutter-sm py-gutter-xs">
                   Switch Learning Experience
                 </p>
                 <div className="flex flex-col gap-gutter-xs mt-gutter-xs">
@@ -173,27 +165,27 @@ export function Header({
                     onClick={() => handleSwitch('professional')}
                     className={`w-full text-left flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-DEFAULT transition-colors duration-state-change ease-state-change ${
                       !isKids
-                        ? 'bg-soft-lavender text-light-on-surface'
-                        : 'hover:bg-light-surface-container-low text-light-on-surface'
+                        ? 'bg-[#EEF2FF] text-[#0F172A]'
+                        : 'hover:bg-[#F8FAFC] text-[#0F172A]'
                     }`}
                   >
                     <span className="flex items-center gap-gutter-sm">
-                      <span className="w-9 h-9 rounded-DEFAULT bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                      <span className="w-9 h-9 rounded-DEFAULT bg-[#4338CA] text-white flex items-center justify-center shrink-0">
                         <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                           school
                         </span>
                       </span>
                       <span className="flex flex-col">
-                        <span className="font-label text-label-md text-light-on-surface">
+                        <span className="font-label text-label-md text-[#0F172A]">
                           Professional Learner
                         </span>
-                        <span className="font-label text-label-sm text-light-on-surface-variant">
+                        <span className="font-label text-label-sm text-[#475569]">
                           Courses, AI tools and career skills
                         </span>
                       </span>
                     </span>
                     {!isKids && (
-                      <span className="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">
+                      <span className="material-symbols-outlined text-[#4338CA] text-title-md" aria-hidden="true">
                         check
                       </span>
                     )}
@@ -204,46 +196,40 @@ export function Header({
                     onClick={() => handleSwitch('kids')}
                     className={`w-full text-left flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-DEFAULT transition-colors duration-state-change ease-state-change ${
                       isKids
-                        ? 'bg-soft-lavender text-light-on-surface'
-                        : 'hover:bg-light-surface-container-low text-light-on-surface'
+                        ? 'bg-[#F5F3FF] text-[#0F172A]'
+                        : 'hover:bg-[#F8FAFC] text-[#0F172A]'
                     }`}
                   >
                     <span className="flex items-center gap-gutter-sm">
-                      <span
-                        className={`w-9 h-9 rounded-DEFAULT flex items-center justify-center shrink-0 ${
-                          isKids
-                            ? 'bg-light-secondary text-light-on-secondary'
-                            : 'bg-light-secondary-container text-light-on-secondary-container'
-                        }`}
-                      >
+                      <span className="w-9 h-9 rounded-DEFAULT bg-[#7C3AED] text-white flex items-center justify-center shrink-0">
                         <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                           rocket_launch
                         </span>
                       </span>
                       <span className="flex flex-col">
-                        <span className="font-label text-label-md text-light-on-surface">
+                        <span className="font-label text-label-md text-[#0F172A]">
                           Young Learner
                         </span>
-                        <span className="font-label text-label-sm text-light-on-surface-variant">
+                        <span className="font-label text-label-sm text-[#475569]">
                           Young Inventors Academy (Ages 11–16)
                         </span>
                       </span>
                     </span>
                     {isKids && (
-                      <span className="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">
+                      <span className="material-symbols-outlined text-[#7C3AED] text-title-md" aria-hidden="true">
                         check
                       </span>
                     )}
                   </button>
 
-                  <div className="border-t border-light-outline-variant/60 mt-gutter-xs pt-gutter-xs">
+                  <div className="border-t border-[#E2E8F0] mt-gutter-xs pt-gutter-xs">
                     <button
                       type="button"
                       onClick={() => {
                         setMenuOpen(false);
                         onShowWelcome();
                       }}
-                      className="w-full text-left flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change"
+                      className="w-full text-left flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-DEFAULT hover:bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] font-label text-label-sm transition-colors duration-state-change ease-state-change"
                     >
                       <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                         grid_view
@@ -261,8 +247,8 @@ export function Header({
             onClick={() => onNavigatePage(isKids ? 'parent-information' : 'book-workshop')}
             className={
               isKids
-                ? 'hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change shadow-sm'
-                : 'hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shadow-sm'
+                ? 'hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C3AED] transition-colors duration-state-change ease-state-change shadow-sm'
+                : 'hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#4338CA] hover:bg-[#3730A3] text-white font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4338CA] transition-colors duration-state-change ease-state-change shadow-sm'
             }
           >
             <span>{isKids ? 'Enquire' : 'Book workshop'}</span>
@@ -273,7 +259,7 @@ export function Header({
             aria-label="Toggle navigation menu"
             aria-expanded={mobileNavOpen}
             onClick={() => setMobileNavOpen((prev) => !prev)}
-            className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low"
+            className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/15 text-white hover:bg-white/10"
           >
             <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
               {mobileNavOpen ? 'close' : 'menu'}
@@ -286,7 +272,7 @@ export function Header({
       {mobileNavOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="xl:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs"
+          className="animate-fade-in xl:hidden border-t border-white/10 bg-[#111827] px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs"
         >
           {(isKids ? YOUNG_LEARNERS_NAV : PROFESSIONAL_NAV).map((item) => {
             const isActive = activePage === item.page;
@@ -297,10 +283,10 @@ export function Header({
                 onClick={(e) => handleNavClick(e, item.page)}
                 className={
                   isActive
-                    ? `px-4 py-2.5 rounded-DEFAULT bg-soft-lavender font-label text-label-md ${
-                        isKids ? 'text-light-secondary' : 'text-light-primary'
+                    ? `px-4 py-2.5 rounded-DEFAULT font-label text-label-md text-white ${
+                        isKids ? 'bg-[#7C3AED]' : 'bg-[#4338CA]'
                       }`
-                    : 'px-4 py-2.5 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md'
+                    : 'px-4 py-2.5 rounded-DEFAULT text-slate-300 hover:bg-white/10 hover:text-white font-label text-label-md'
                 }
               >
                 {item.label}

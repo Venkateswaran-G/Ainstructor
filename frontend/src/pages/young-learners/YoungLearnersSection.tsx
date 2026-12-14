@@ -24,24 +24,24 @@ function KidsSectionShell({
 }) {
   return (
     <main id="top" className="flex-1">
-      <section className="max-w-7xl mx-auto px-gutter-xl pt-gutter-xl pb-gutter-lg">
-        <div className="rounded-xl bg-gradient-to-br from-cosmic-indigo via-cosmic-violet to-dark-secondary-container p-gutter-xl shadow-xl">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-surface-container-high text-dark-tertiary border border-dark-outline-variant font-label text-label-md mb-gutter-md">
-            <span className="material-symbols-outlined text-title-md text-cyan-glow" aria-hidden="true">
+      <section className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl pt-gutter-lg sm:pt-gutter-xl pb-gutter-lg">
+        <div className="animate-fade-up rounded-xl bg-gradient-to-br from-light-surface-container-lowest via-soft-lavender to-periwinkle-tint border border-light-outline-variant/60 p-gutter-lg sm:p-gutter-xl shadow-sm">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest text-light-secondary border border-light-outline-variant font-label text-label-md mb-gutter-md shadow-sm">
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               {icon}
             </span>
             <span>{badge}</span>
           </span>
-          <h1 className="font-display text-display-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">
+          <h1 className="font-display text-display-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
             {title}
           </h1>
-          <p className="mt-gutter-sm font-body text-body-lg text-dark-on-surface-variant max-w-prose">
+          <p className="mt-gutter-sm font-body text-body-lg text-light-on-surface-variant max-w-prose">
             {subtitle}
           </p>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-gutter-xl pb-section">{children}</section>
+      <section className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl pb-section">{children}</section>
     </main>
   );
 }
@@ -54,17 +54,23 @@ export function YoungLearnersSection({ page, onNavigate }: YoungLearnersSectionP
       {
         icon: 'code',
         title: 'Coding and inventions',
+        image: codingImg,
+        imageAlt: 'Python code on a screen for Coding and inventions',
         description:
           'The Young Inventors Academy helps children turn an idea into something they can show and explain.',
       },
       {
         icon: 'smart_toy',
         title: 'Robotics',
+        image: roboticsImg,
+        imageAlt: 'Interactive robot used in Robotics',
         description: "Use code, sensors and motors to make a robot move and react to what's around it.",
       },
       {
         icon: 'sensors',
         title: 'Internet of Things',
+        image: iotImg,
+        imageAlt: 'Microcontroller circuit board for Internet of Things',
         description: 'Connect sensors to a network and follow the readings they send.',
       },
     ];
@@ -80,24 +86,31 @@ export function YoungLearnersSection({ page, onNavigate }: YoungLearnersSectionP
           {tracks.map((track) => (
             <article
               key={track.title}
-              className="p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col justify-between gap-4"
+              className="overflow-hidden rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col justify-between"
             >
-              <div className="flex flex-col gap-3">
-                <span className="w-10 h-10 rounded-DEFAULT bg-soft-lavender text-light-secondary flex items-center justify-center">
-                  <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-                    {track.icon}
+              <div>
+                <div className="aspect-[16/10] w-full overflow-hidden bg-soft-lavender">
+                  <img src={track.image} alt={track.imageAlt} className="w-full h-full object-cover" />
+                </div>
+                <div className="p-6 pb-4 flex flex-col gap-3">
+                  <span className="w-10 h-10 rounded-DEFAULT bg-soft-lavender text-light-secondary flex items-center justify-center">
+                    <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                      {track.icon}
+                    </span>
                   </span>
-                </span>
-                <h2 className="font-title text-title-lg text-light-on-surface">{track.title}</h2>
-                <p className="font-body text-body-md text-light-on-surface-variant">{track.description}</p>
+                  <h2 className="font-title text-title-lg text-light-on-surface">{track.title}</h2>
+                  <p className="font-body text-body-md text-light-on-surface-variant">{track.description}</p>
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('learning-activities')}
-                className="w-fit inline-flex items-center gap-2 px-4 py-2 rounded-full bg-soft-lavender text-light-secondary hover:bg-periwinkle-tint font-label text-label-md transition-colors duration-state-change ease-state-change"
-              >
-                <span>See project ideas</span>
-              </button>
+              <div className="px-6 pb-6 pt-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('learning-activities')}
+                  className="w-fit inline-flex items-center gap-2 px-4 py-2 rounded-full bg-soft-lavender text-light-secondary hover:bg-periwinkle-tint font-label text-label-md transition-colors duration-state-change ease-state-change"
+                >
+                  <span>See project ideas</span>
+                </button>
+              </div>
             </article>
           ))}
         </div>
@@ -172,6 +185,37 @@ export function YoungLearnersSection({ page, onNavigate }: YoungLearnersSectionP
             </article>
           ))}
         </div>
+
+        {/* Choose a first project */}
+        <div className="mt-section pt-gutter-xl border-t border-light-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div className="lg:col-span-5">
+            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+              Choose a first project
+            </h2>
+          </div>
+
+          <div className="lg:col-span-7 flex flex-col gap-gutter-md">
+            <p className="font-body text-body-md text-light-on-surface-variant">
+              <strong className="text-light-on-surface">Coding and inventions.</strong> Start here for simple programs
+              that make lights and buttons work together.
+            </p>
+            <p className="font-body text-body-md text-light-on-surface-variant">
+              <strong className="text-light-on-surface">Robotics.</strong> Choose this for movement. See how a robot
+              uses a motor, a sensor and a set of instructions to complete a route.
+            </p>
+            <p className="font-body text-body-md text-light-on-surface-variant">
+              <strong className="text-light-on-surface">Internet of Things.</strong> Choose this for measurements. Send
+              a light or temperature reading to a second screen and see how it changes over time.
+            </p>
+            <button
+              type="button"
+              onClick={() => onNavigate('parent-information')}
+              className="mt-2 w-fit font-label text-label-lg text-light-on-surface hover:text-light-secondary underline underline-offset-4 transition-colors duration-state-change ease-state-change"
+            >
+              Ask us about a project for your child
+            </button>
+          </div>
+        </div>
       </KidsSectionShell>
     );
   }
@@ -181,6 +225,8 @@ export function YoungLearnersSection({ page, onNavigate }: YoungLearnersSectionP
       {
         title: 'A light that responds',
         meta: 'Coding & Electronics',
+        image: codingImg,
+        imageAlt: 'Code editor for programming a light and button',
         description:
           'Connect a button and a light. Write a short program that switches the light on when you press the button.',
         question: 'What would you change so that the light stays on until you press the button again?',
@@ -188,6 +234,8 @@ export function YoungLearnersSection({ page, onNavigate }: YoungLearnersSectionP
       {
         title: 'A rover that stops',
         meta: 'Robotics',
+        image: roboticsImg,
+        imageAlt: 'Programmable robot used in obstacle sensing activity',
         description:
           'Build a small robot that uses a sensor to spot an obstacle and decide when to stop.',
         question: 'Can you predict where the rover will stop if you change one line of code?',
@@ -195,6 +243,8 @@ export function YoungLearnersSection({ page, onNavigate }: YoungLearnersSectionP
       {
         title: 'A sensor that shares readings',
         meta: 'Internet of Things',
+        image: iotImg,
+        imageAlt: 'Electronic circuit board with sensors for IoT readings',
         description:
           'Use a light sensor to take a reading, then see the result on another screen.',
         question: 'What should the screen show when you cover the sensor with your hand?',
@@ -212,24 +262,31 @@ export function YoungLearnersSection({ page, onNavigate }: YoungLearnersSectionP
           {activities.map((activity) => (
             <article
               key={activity.title}
-              className="p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col justify-between gap-4"
+              className="overflow-hidden rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col justify-between"
             >
-              <div className="flex flex-col gap-2">
-                <h2 className="font-title text-title-lg text-light-on-surface">{activity.title}</h2>
-                <p className="font-label text-label-md text-light-secondary">{activity.meta}</p>
-                <p className="font-body text-body-md text-light-on-surface-variant mt-1">{activity.description}</p>
-                <div className="mt-2 p-3 rounded-DEFAULT bg-soft-lavender/70 border border-light-outline-variant/50">
-                  <p className="font-label text-label-sm text-light-secondary">Try a question</p>
-                  <p className="font-body text-body-md text-light-on-surface mt-0.5">{activity.question}</p>
+              <div>
+                <div className="aspect-[16/10] w-full overflow-hidden bg-soft-lavender">
+                  <img src={activity.image} alt={activity.imageAlt} className="w-full h-full object-cover" />
+                </div>
+                <div className="p-6 pb-4 flex flex-col gap-2">
+                  <h2 className="font-title text-title-lg text-light-on-surface">{activity.title}</h2>
+                  <p className="font-label text-label-md text-light-secondary">{activity.meta}</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant mt-1">{activity.description}</p>
+                  <div className="mt-2 p-3 rounded-DEFAULT bg-soft-lavender/70 border border-light-outline-variant/50">
+                    <p className="font-label text-label-sm text-light-secondary">Try a question</p>
+                    <p className="font-body text-body-md text-light-on-surface mt-0.5">{activity.question}</p>
+                  </div>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('parent-information')}
-                className="w-fit inline-flex items-center gap-2 px-4 py-2 rounded-full bg-soft-lavender text-light-secondary hover:bg-periwinkle-tint font-label text-label-md transition-colors duration-state-change ease-state-change"
-              >
-                <span>Ask about joining</span>
-              </button>
+              <div className="px-6 pb-6 pt-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('parent-information')}
+                  className="w-fit inline-flex items-center gap-2 px-4 py-2 rounded-full bg-soft-lavender text-light-secondary hover:bg-periwinkle-tint font-label text-label-md transition-colors duration-state-change ease-state-change"
+                >
+                  <span>Ask about joining</span>
+                </button>
+              </div>
             </article>
           ))}
         </div>
@@ -241,16 +298,19 @@ export function YoungLearnersSection({ page, onNavigate }: YoungLearnersSectionP
     const steps = [
       {
         title: 'Build a first version',
+        tintClass: 'bg-gradient-to-br from-[#FFF1E6] via-[#FDE2CE] to-[#FBCBB0]',
         description:
           'Start with a sketch and a few parts. For a traffic light, draw the order the colours should follow, then use a short program to see whether the lights follow your plan.',
       },
       {
         title: 'Change the rules',
+        tintClass: 'bg-gradient-to-br from-[#F4FBC8] via-[#E3F58E] to-[#CEEB58]',
         description:
           'Once the lights work, try adding a crossing button. Ask a partner to test it and tell you when the lights changed. Use their observations to make the next version easier to use.',
       },
       {
         title: 'Learn at your own pace',
+        tintClass: 'bg-gradient-to-br from-[#EFF6FF] via-[#DCEAFE] to-[#C3DCFC]',
         description:
           'Decide what your invention should do. Try it and see what happens. If you get stuck, ask for a hint, make one change and test it again.',
       },
@@ -267,10 +327,10 @@ export function YoungLearnersSection({ page, onNavigate }: YoungLearnersSectionP
           {steps.map((s) => (
             <article
               key={s.title}
-              className="p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-3"
+              className={`p-6 rounded-lg ${s.tintClass} border border-light-on-surface/20 shadow-sm flex flex-col gap-3`}
             >
               <h2 className="font-title text-title-lg text-light-on-surface">{s.title}</h2>
-              <p className="font-body text-body-md text-light-on-surface-variant">{s.description}</p>
+              <p className="font-body text-body-md text-light-on-surface/85">{s.description}</p>
             </article>
           ))}
         </div>

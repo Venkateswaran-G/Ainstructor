@@ -31,35 +31,35 @@ const GOAL_EXAMPLES: GoalExample[] = [
   {
     id: 'work',
     label: 'Improve a task at work',
-    heading: 'Turn rough meeting notes into a clear handover.',
-    summary: 'Summarise action items, owners, and open questions into a structured team update.',
-    checkNote: 'Verify every owner name, date, and commitment against your original notes before sending.',
+    heading: 'Turn meeting notes into a handover.',
+    summary: 'Use AI to pull out decisions, open questions and tasks from a set of notes.',
+    checkNote:
+      'Compare the handover with the notes. Fix any missing actions and confirm who owns each one before sharing it.',
     starterPrompt:
-      'Turn these meeting notes into a handover: Priya will send the draft on Thursday. The team will agree a review date at Friday standup.',
+      'Turn these meeting notes into a handover. Priya will send the draft on Thursday. The team will agree a review date at the next meeting.',
     sampleReply:
-      'Handover Summary — Owners: Priya (draft due Thursday). Next Milestone: Confirm review date at Friday standup. Open Check: Confirm whether client sign-off is needed before Monday.',
+      'Handover Summary — Decisions: None recorded yet. Actions: Priya to send the draft on Thursday. Open Questions: Agree on a review date at the next meeting.',
   },
   {
     id: 'research',
     label: 'Research an idea',
-    heading: 'Compare options with clear criteria.',
-    summary: 'Use AI to map pros, cons, and questions to verify before making a decision.',
-    checkNote: 'Cross-check factual claims, pricing, and technical limits against primary documentation.',
+    heading: 'Find out whether an idea is worth pursuing.',
+    summary: 'Use AI to organise your research questions, compare sources and draft questions for interviews.',
+    checkNote: 'Check the dates and claims in the sources. Use what real people tell you to decide what to test next.',
     starterPrompt:
-      'Compare three ways a small Leicester business could automate customer FAQ replies, focusing on accuracy, setup effort, and human review.',
+      'I have an idea for a tool that helps volunteers schedule shifts. How can I find out whether the problem is worth solving?',
     sampleReply:
-      '1) FAQ + RAG draft assistant (high accuracy when grounded in your docs, human approves before send). 2) Rule-based triage (fast for simple routing, limited nuance). 3) Static help templates (zero AI risk, manual selection).',
+      '1) Interview 5 volunteer coordinators about how they currently handle last-minute shift swaps. 2) List the top 3 time-wasters they mention. 3) Test whether a simple shared calendar or reminder solves most of the friction before building.',
   },
   {
     id: 'prototype',
     label: 'Build a prototype',
-    heading: 'Scope a small, testable first version.',
-    summary: 'Break a workflow idea into inputs, AI step, human check, and a 30-minute test case.',
-    checkNote: 'Test with both a routine example and an edge case where information is missing.',
-    starterPrompt:
-      'Outline a minimal prototype for an enquiry-to-draft workflow using our FAQ document, including where a human should review the reply.',
+    heading: 'Turn a sketch into something you can try.',
+    summary: 'Pick one thing the prototype needs to do. Use AI to explore ways to build a simple first version.',
+    checkNote: "Try the main task yourself. See where it works, where it breaks and what you'd change next.",
+    starterPrompt: 'I sketched a tool for booking a room. What could I build and test as a first version?',
     sampleReply:
-      'Step 1: Receive enquiry text. Step 2: Retrieve top 3 matching FAQ passages. Step 3: Draft reply citing source sections, or flag "Needs human reply" if confidence is low. Step 4: Reviewer edits and sends.',
+      'Start with one screen: pick a room, choose a date and time slot, and show a confirmation message. Skip user accounts and calendar sync for version one—test with 3 colleagues to see if the booking flow makes sense.',
   },
 ];
 
@@ -111,8 +111,8 @@ export function ProfessionalHome({ onNavigate }: ProfessionalHomeProps) {
   return (
     <main id="top" className="flex-1">
       {/* Hero Section */}
-      <section className="max-w-7xl mx-auto px-gutter-xl pt-gutter-xl pb-gutter-lg">
-        <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-light-surface-container-lowest via-soft-lavender to-periwinkle-tint border border-light-outline-variant/60 p-gutter-xl lg:p-section shadow-sm">
+      <section className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl pt-gutter-lg sm:pt-gutter-xl pb-gutter-lg">
+        <div className="animate-fade-up relative overflow-hidden rounded-xl bg-gradient-to-br from-light-surface-container-lowest via-soft-lavender to-periwinkle-tint border border-light-outline-variant/60 p-gutter-lg sm:p-gutter-xl lg:p-section shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
             <div className="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
               <button
@@ -171,8 +171,8 @@ export function ProfessionalHome({ onNavigate }: ProfessionalHomeProps) {
       </section>
 
       {/* Featured Workshop Banner (from ainstructor.com) */}
-      <section className="max-w-7xl mx-auto px-gutter-xl py-gutter-md">
-        <div className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+      <section className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-md">
+        <div className="animate-fade-up rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl shadow-sm hover:shadow-md transition-shadow duration-state-change ease-state-change flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
           <div className="flex flex-col gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-3 py-1 rounded-full bg-soft-lavender text-light-primary font-label text-label-sm">
@@ -211,7 +211,7 @@ export function ProfessionalHome({ onNavigate }: ProfessionalHomeProps) {
       </section>
 
       {/* Interactive Goal & Prompt Explorer */}
-      <section className="max-w-7xl mx-auto px-gutter-xl py-gutter-xl">
+      <section className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-xl">
         <div className="flex flex-col gap-gutter-xs mb-gutter-lg">
           <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
             What would you like to do?
@@ -301,7 +301,7 @@ export function ProfessionalHome({ onNavigate }: ProfessionalHomeProps) {
                 </div>
 
                 {submittedReply && (
-                  <div className="mt-2 p-4 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+                  <div className="animate-fade-in mt-2 p-4 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
                     <p className="font-label text-label-sm text-light-primary">Sample reply</p>
                     <p className="font-body text-body-md text-light-on-surface">{submittedReply.reply}</p>
                   </div>
@@ -313,7 +313,7 @@ export function ProfessionalHome({ onNavigate }: ProfessionalHomeProps) {
       </section>
 
       {/* How We Teach Strip */}
-      <section id="how-we-teach" className="max-w-7xl mx-auto px-gutter-xl pb-section">
+      <section id="how-we-teach" className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl pb-section">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-lg">
           <div className="flex flex-col gap-gutter-xs">
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
@@ -337,7 +337,7 @@ export function ProfessionalHome({ onNavigate }: ProfessionalHomeProps) {
           {METHOD_STEPS.map((step) => (
             <article
               key={step.number}
-              className="h-full flex flex-col gap-3 p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm"
+              className="h-full flex flex-col gap-3 p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-state-change ease-state-change"
             >
               <span className="font-mono text-mono-md text-light-primary bg-soft-lavender px-3 py-1 rounded-full w-fit">
                 Step {step.number}

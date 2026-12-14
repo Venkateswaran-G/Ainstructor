@@ -26,8 +26,8 @@ export function BookWorkshopPage({ onNavigate }: BookWorkshopPageProps) {
 
   return (
     <main id="top" className="flex-1 flex items-center">
-      <section className="w-full max-w-7xl mx-auto px-gutter-xl py-gutter-xl">
-        <div className="overflow-hidden rounded-xl shadow-2xl grid grid-cols-1 lg:grid-cols-2 min-h-[520px] bg-cosmic-indigo">
+      <section className="w-full max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg sm:py-gutter-xl">
+        <div className="animate-fade-up overflow-hidden rounded-xl shadow-2xl grid grid-cols-1 lg:grid-cols-2 min-h-[520px] bg-cosmic-indigo">
           {/* Left Panel: Booking Card */}
           <div className="bg-gradient-to-br from-cosmic-indigo via-cosmic-violet to-dark-secondary-container p-gutter-lg sm:p-gutter-xl lg:p-section flex items-center justify-center">
             <div className="w-full max-w-md rounded-md border border-white/15 bg-white/[0.04] backdrop-blur-sm p-gutter-lg sm:p-gutter-xl">

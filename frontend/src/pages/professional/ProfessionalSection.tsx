@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import professionalHeroImg from '../../assets/professional-hero.jpg';
+import workshopRagImg from '../../assets/workshop-rag.jpg';
+import workshopTeamImg from '../../assets/workshop-team.jpg';
 import type { ProfessionalPage } from '../../types';
 
 interface ProfessionalSectionProps {
@@ -21,8 +24,8 @@ function SectionShell({
 }) {
   return (
     <main id="top" className="flex-1">
-      <section className="max-w-7xl mx-auto px-gutter-xl pt-gutter-xl pb-gutter-lg">
-        <div className="rounded-xl bg-gradient-to-br from-light-surface-container-lowest via-soft-lavender to-periwinkle-tint border border-light-outline-variant/60 p-gutter-xl shadow-sm">
+      <section className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl pt-gutter-lg sm:pt-gutter-xl pb-gutter-lg">
+        <div className="animate-fade-up rounded-xl bg-gradient-to-br from-light-surface-container-lowest via-soft-lavender to-periwinkle-tint border border-light-outline-variant/60 p-gutter-lg sm:p-gutter-xl shadow-sm">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-md mb-gutter-md shadow-sm">
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               {icon}
@@ -38,7 +41,7 @@ function SectionShell({
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-gutter-xl pb-section">{children}</section>
+      <section className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl pb-section">{children}</section>
     </main>
   );
 }
@@ -221,6 +224,8 @@ export function ProfessionalSection({ page, onNavigate }: ProfessionalSectionPro
         title: 'AI Automation Workshop (Free Event)',
         schedule: 'Sunday 20 December 2026 • 09:00–17:00',
         format: 'NovaDot office • 18B First Floor, Tithe Street, Leicester, LE5 4BN',
+        image: professionalHeroImg,
+        imageAlt: 'Learners collaborating at laptops in the Leicester AI workshop',
         description:
           'Learn what makes a task worth automating. Build a workflow that uses AI to find information in an FAQ with RAG and draft a reply you can review.',
       },
@@ -228,6 +233,8 @@ export function ProfessionalSection({ page, onNavigate }: ProfessionalSectionPro
         title: 'Training for Teams',
         schedule: 'Flexible dates • Leicester Studio or On-site',
         format: 'Tailored team workshop',
+        image: workshopRagImg,
+        imageAlt: 'Team mapping workflow steps and prompts during a collaborative workshop',
         description:
           'Tell us roughly how many people would take part and describe a task you would like to work through together.',
       },
@@ -244,15 +251,20 @@ export function ProfessionalSection({ page, onNavigate }: ProfessionalSectionPro
           {workshops.map((w) => (
             <article
               key={w.title}
-              className="p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col justify-between gap-gutter-lg"
+              className="overflow-hidden rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col justify-between"
             >
-              <div className="flex flex-col gap-2">
-                <p className="font-label text-label-md text-light-primary">{w.schedule}</p>
-                <h2 className="font-title text-title-lg text-light-on-surface">{w.title}</h2>
-                <p className="font-label text-label-sm text-light-outline">{w.format}</p>
-                <p className="font-body text-body-md text-light-on-surface-variant mt-2">{w.description}</p>
+              <div>
+                <div className="aspect-[16/9] w-full overflow-hidden bg-soft-lavender">
+                  <img src={w.image} alt={w.imageAlt} className="w-full h-full object-cover" />
+                </div>
+                <div className="p-6 pb-4 flex flex-col gap-2">
+                  <p className="font-label text-label-md text-light-primary">{w.schedule}</p>
+                  <h2 className="font-title text-title-lg text-light-on-surface">{w.title}</h2>
+                  <p className="font-label text-label-sm text-light-outline">{w.format}</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant mt-2">{w.description}</p>
+                </div>
               </div>
-              <div className="flex flex-wrap gap-3">
+              <div className="px-6 pb-6 pt-2 flex flex-wrap gap-3">
                 <button
                   type="button"
                   onClick={() => onNavigate('book-workshop')}
@@ -287,19 +299,37 @@ export function ProfessionalSection({ page, onNavigate }: ProfessionalSectionPro
         subtitle="AInstructor is a subsidiary of NovaDot, delivering practical AI courses and Young Inventors Academy sessions in Leicester."
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
-          <article className="p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-3">
-            <h2 className="font-title text-title-lg text-light-on-surface">Goal-first AI education</h2>
-            <p className="font-body text-body-md text-light-on-surface-variant">
-              We believe learners build lasting skill when they start with a real goal, learn concepts as they work,
-              and test every output against sources or practical checks.
-            </p>
+          <article className="overflow-hidden rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col">
+            <div className="aspect-[16/9] w-full overflow-hidden bg-soft-lavender">
+              <img
+                src={workshopTeamImg}
+                alt="Instructors and learners working together on laptops"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="p-6 flex flex-col gap-3">
+              <h2 className="font-title text-title-lg text-light-on-surface">Goal-first AI education</h2>
+              <p className="font-body text-body-md text-light-on-surface-variant">
+                We believe learners build lasting skill when they start with a real goal, learn concepts as they work,
+                and test every output against sources or practical checks.
+              </p>
+            </div>
           </article>
-          <article className="p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-3">
-            <h2 className="font-title text-title-lg text-light-on-surface">Part of NovaDot in Leicester</h2>
-            <p className="font-body text-body-md text-light-on-surface-variant">
-              Hosted at the NovaDot office (18B First Floor, Tithe Street, Leicester, LE5 4BN), our workshops serve
-              professionals, students, teams, and young inventors across Leicester.
-            </p>
+          <article className="overflow-hidden rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col">
+            <div className="aspect-[16/9] w-full overflow-hidden bg-soft-lavender">
+              <img
+                src={workshopRagImg}
+                alt="Collaborative AI workshop session at NovaDot in Leicester"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="p-6 flex flex-col gap-3">
+              <h2 className="font-title text-title-lg text-light-on-surface">Part of NovaDot in Leicester</h2>
+              <p className="font-body text-body-md text-light-on-surface-variant">
+                Hosted at the NovaDot office (18B First Floor, Tithe Street, Leicester, LE5 4BN), our workshops serve
+                professionals, students, teams, and young inventors across Leicester.
+              </p>
+            </div>
           </article>
         </div>
       </SectionShell>

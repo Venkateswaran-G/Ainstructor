@@ -1,5 +1,6 @@
 import professionalHeroImg from '../assets/professional-learner.jpg';
 import kidsHeroImg from '../assets/young-learner.jpg';
+import { BrandLogo } from '../components/BrandLogo';
 import type { ExperienceMode } from '../types';
 
 interface WelcomeScreenProps {
@@ -8,32 +9,24 @@ interface WelcomeScreenProps {
 
 export function WelcomeScreen({ onSelectExperience }: WelcomeScreenProps) {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-light-surface text-light-on-surface flex flex-col items-center justify-center px-gutter-md py-gutter-xl sm:px-gutter-xl">
-      {/* Subtle modern ambient light background */}
+    <main className="relative min-h-screen overflow-hidden bg-[#F8FAFC] text-[#0F172A] flex flex-col items-center justify-center px-gutter-md py-gutter-xl sm:px-gutter-xl">
+      {/* Subtle ambient accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(215,224,255,0.65),_transparent_50%),radial-gradient(ellipse_at_bottom_right,_rgba(236,239,255,0.85),_transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(67,56,202,0.06),_transparent_50%),radial-gradient(ellipse_at_top_right,_rgba(6,182,212,0.07),_transparent_45%),radial-gradient(ellipse_at_bottom_right,_rgba(124,58,237,0.06),_transparent_55%)]"
       />
 
       <div className="relative z-10 w-full max-w-5xl flex flex-col items-center">
         {/* Brand Badge */}
-        <div className="inline-flex items-center gap-gutter-sm px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 shadow-sm mb-gutter-lg">
-          <span className="w-7 h-7 rounded-DEFAULT bg-gradient-to-br from-light-primary to-light-secondary flex items-center justify-center text-light-on-primary shadow-sm">
-            <span
-              className="material-symbols-outlined text-title-md"
-              style={{ fontVariationSettings: "'FILL' 1" }}
-              aria-hidden="true"
-            >
-              auto_awesome
-            </span>
-          </span>
+        <div className="animate-fade-up inline-flex items-center gap-gutter-sm px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 shadow-sm mb-gutter-lg">
+          <BrandLogo size="sm" />
           <span className="font-title text-title-md text-light-on-surface tracking-tight">
             AInstructor
           </span>
         </div>
 
         {/* Welcome Header */}
-        <header className="text-center flex flex-col items-center gap-gutter-xs mb-gutter-xl">
+        <header className="animate-fade-up text-center flex flex-col items-center gap-gutter-xs mb-gutter-xl">
           <h1 className="font-display text-display-lg-mobile sm:text-headline-lg text-light-on-surface tracking-tight">
             Welcome to AInstructor
           </h1>
@@ -46,7 +39,7 @@ export function WelcomeScreen({ onSelectExperience }: WelcomeScreenProps) {
         </header>
 
         {/* Two Audience Cards (side-by-side on desktop, stacked on mobile) */}
-        <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-gutter-lg lg:gap-gutter-xl items-stretch">
+        <div className="animate-fade-up w-full grid grid-cols-1 md:grid-cols-2 gap-gutter-lg lg:gap-gutter-xl items-stretch">
           {/* Professional Learner Card */}
           <article
             onClick={() => onSelectExperience('professional')}
@@ -82,7 +75,7 @@ export function WelcomeScreen({ onSelectExperience }: WelcomeScreenProps) {
                   e.stopPropagation();
                   onSelectExperience('professional');
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-gradient-to-r from-light-primary to-light-primary-container hover:opacity-95 text-light-on-primary font-label text-label-lg transition-opacity duration-state-change ease-state-change shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#4338CA] hover:bg-[#3730A3] text-white font-label text-label-lg transition-colors duration-state-change ease-state-change shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4338CA]"
               >
                 <span>Explore Professional</span>
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -127,7 +120,7 @@ export function WelcomeScreen({ onSelectExperience }: WelcomeScreenProps) {
                   e.stopPropagation();
                   onSelectExperience('kids');
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-gradient-to-r from-light-secondary to-light-secondary-container hover:opacity-95 text-light-on-secondary font-label text-label-lg transition-opacity duration-state-change ease-state-change shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary"
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-label text-label-lg transition-colors duration-state-change ease-state-change shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C3AED]"
               >
                 <span>Explore Young Learners</span>
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
